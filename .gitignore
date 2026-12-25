@@ -1,0 +1,7 @@
+/data/
+/server
+/bin/
+*.db
+*.db-*
+.env
+docs/screenshots/z*.jpg
