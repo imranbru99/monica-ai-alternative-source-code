@@ -617,6 +617,7 @@ func (s *service) outRoutes() {
 		}
 		id, err := s.create(c.WSID(), c.UID(), b, blocks, facts, false)
 		if err != nil {
+			a.Meter(c.WSID(), "pieces", -1)
 			return err
 		}
 		return c.JSON(201, Row{"id": id, "href": fmt.Sprintf("%s/app/pieces/%d", a.Cfg.BaseURL, id)})

@@ -235,6 +235,7 @@ func (s *service) pieceRoutes() {
 		}
 		id, err := s.create(c.WSID(), c.UID(), b, blocks, facts, c.F("private") == "1")
 		if err != nil {
+			a.Meter(c.WSID(), "pieces", -1)
 			return err
 		}
 		return c.Go(fmt.Sprintf("/app/pieces/%d", id), "Your piece is on the desk.")
